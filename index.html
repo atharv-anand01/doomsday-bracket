@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avengers: Doomsday — Premiere & India Release Tracker</title>
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Avengers: Doomsday — Release Tracker & Rewatch Checklist" />
+  <meta name="twitter:description" content="Track the Dec 14 LA World Premiere, Dec 17 India Release, and check off your MCU rewatch list!" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #0d2b1d 0%, #060908 100%);
+      color: #e8f5e9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .container { width: 100%; max-width: 420px; text-align: center; }
+    h1 { font-size: 1.7rem; letter-spacing: 2px; text-transform: uppercase; color: #4caf50; margin-bottom: 4px; }
+    .sub { font-size: 0.85rem; color: #a5d6a7; margin-bottom: 20px; }
+
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(76, 175, 80, 0.35);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .milestone-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #69f0ae;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .timer-row {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .t-box span { display: block; font-size: 1.8rem; font-weight: 800; color: #fff; }
+    .t-box small { font-size: 0.7rem; text-transform: uppercase; color: #81c784; letter-spacing: 1px; }
+
+    .timeline-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.88rem;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .badge-date { color: #69f0ae; font-weight: 700; }
+
+    h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 1.5px; color: #a5d6a7; margin-bottom: 10px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .check-item input { width: 18px; height: 18px; accent-color: #4caf50; cursor: pointer; }
+    .check-item.done span { text-decoration: line-through; opacity: 0.55; }
+
+    #share-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: #1d9bf0;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Doomsday Tracker</h1>
+    <p class="sub">Global Milestones & India Release Schedule</p>
+
+    <!-- Live Next Milestone Countdown -->
+    <div class="card">
+      <div class="milestone-label" id="next-title">NEXT: LA WORLD PREMIERE (DEC 14)</div>
+      <div class="timer-row" id="timer-row">
+        <div class="t-box"><span id="d">00</span><small>Days</small></div>
+        <div class="t-box"><span id="h">00</span><small>Hrs</small></div>
+        <div class="t-box"><span id="m">00</span><small>Min</small></div>
+        <div class="t-box"><span id="s">00</span><small>Sec</small></div>
+      </div>
+    </div>
+
+    <!-- Key Dates Schedule -->
+    <div class="card">
+      <h2>Release Schedule</h2>
+      <div class="timeline-item"><span>LA World Premiere (Intuit Dome)</span><span class="badge-date">14 Dec 2026</span></div>
+      <div class="timeline-item"><span>India Theatrical Release (IST)</span><span class="badge-date">17 Dec 2026</span></div>
+      <div class="timeline-item"><span>US Wide Release</span><span class="badge-date">18 Dec 2026</span></div>
+      <div class="timeline-item"><span>Runtime • Format</span><span class="badge-date">2h 30m • 3D/IMAX</span></div>
+    </div>
+
+    <!-- Interactive Rewatch Checklist -->
+    <div class="card">
+      <h2>Essential Rewatch Checklist</h2>
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)"><span>Avengers: Endgame (2019)</span></label>
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)"><span>Loki — Seasons 1 & 2</span></label>
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)"><span>Deadpool & Wolverine (2024)</span></label>
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)"><span>Thunderbolts* (2025)</span></label>
+      <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)"><span>The Fantastic Four: First Steps (2025)</span></label>
+    </div>
+
+    <button id="share-btn" onclick="shareTracker()">Share Tracker & Progress on X</button>
+  </div>
+
+  <script>
+    // Milestone 1: Dec 14, 2026 18:00 PST = Dec 15, 2026 07:30 IST
+    const premiereDate = new Date("2026-12-15T07:30:00+05:30").getTime();
+    // Milestone 2: Dec 17, 2026 00:00 IST
+    const indiaRelease = new Date("2026-12-17T00:00:00+05:30").getTime();
+
+    function updateTracker() {
+      const now = Date.now();
+      let target = premiereDate;
+      let label = "NEXT: LA WORLD PREMIERE (DEC 14)";
+
+      if (now >= premiereDate && now < indiaRelease) {
+        target = indiaRelease;
+        label = "NEXT: INDIA THEATRICAL RELEASE (DEC 17)";
+      } else if (now >= indiaRelease) {
+        document.getElementById("next-title").textContent = "NOW PLAYING IN INDIAN CINEMAS!";
+        document.getElementById("timer-row").style.display = "none";
+        return;
+      }
+
+      document.getElementById("next-title").textContent = label;
+      const diff = target - now;
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("d").textContent = String(d).padStart(2, "0");
+      document.getElementById("h").textContent = String(h).padStart(2, "0");
+      document.getElementById("m").textContent = String(m).padStart(2, "0");
+      document.getElementById("s").textContent = String(s).padStart(2, "0");
+    }
+
+    function toggleCheck(box) {
+      box.parentElement.classList.toggle("done", box.checked);
+    }
+
+    function shareTracker() {
+      const total = document.querySelectorAll(".check-item input").length;
+      const checked = document.querySelectorAll(".check-item input:checked").length;
+      const pageUrl = window.location.href;
+      const text = `I've completed ${checked}/${total} on my Avengers: Doomsday rewatch list ahead of the Dec 14 World Premiere & Dec 17 India release! Track the schedule here:`;
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`, "_blank");
+    }
+
+    updateTracker();
+    setInterval(updateTracker, 1000);
+  </script>
+</body>
+</html>
